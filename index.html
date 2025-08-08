@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta charset="UTF-8">
+    <title>Reset Memory</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+        .progress-bar {
+            width: 300px;
+            height: 20px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background-color: #28a745;
+            transition: width 0.4s ease;
+        }
+        .status-text {
+            font-size: 18px;
+            color: #333;
+            white-space: pre-line;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <button class="button" onclick="startReset()">Reset</button>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="status-text" id="statusText"></div>
+
+    <script>
+        let attempt = 0;
+        let interval;
+
+        function startReset() {
+            if (interval) clearInterval(interval);
+            let progress = 0;
+            const progressFill = document.getElementById("progressFill");
+            const statusText = document.getElementById("statusText");
+
+            if (attempt === 0) {
+                statusText.innerText = "刪除不愉快的記憶中\n恢復原始資料…";
+            } else {
+                statusText.innerText = "再次嘗試刪除中…";
+            }
+
+            interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = progress + "%";
+
+                if (progress === 50 && attempt === 0) {
+                    clearInterval(interval);
+                    statusText.innerText = "刪除失敗，請再重新刪除一次";
+                    attempt++;
+                } else if (progress >= 100) {
+                    clearInterval(interval);
+                    statusText.innerText = "不愉快的記憶已刪除";
+                    setTimeout(() => {
+                        statusText.innerText = "刪除完畢，系統狀態:回到最初的你與我";
+                    }, 5000);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
